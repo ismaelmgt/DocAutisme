@@ -1,0 +1,77 @@
+# ─── Dépendances et artefacts de compilation ─────────────────────────────────
+node_modules/
+dist/
+build/
+.turbo/
+*.tsbuildinfo
+apps/web/dist/
+
+# ─── Secrets ─────────────────────────────────────────────────────────────────
+# Les gabarits `.env.example` et `.env.prod.example` sont versionnés, eux :
+# c'est la seule documentation de ce qu'il faut renseigner.
+.env
+.env.*
+!.env.example
+!.env.prod.example
+
+# Clés de chiffrement générées localement (ML-KEM des jetons Google).
+.keys/
+apps/api/.keys/
+
+# ─── Prisma ──────────────────────────────────────────────────────────────────
+# Le client est généré à l'installation ; les migrations, elles, sont du source
+# et doivent impérativement être versionnées.
+apps/api/prisma/generated/
+
+# ─── iOS ─────────────────────────────────────────────────────────────────────
+# ⚠️ NE PAS ignorer `apps/mobile/ios/` en entier. Ce projet est en React Native
+# CLI, sans Expo : le dossier natif est du SOURCE, pas du généré. Il porte
+# AppDelegate.swift, le projet Xcode, le Podfile et la configuration de
+# signature. L'ignorer rend l'application inconstructible après un clone.
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
+apps/mobile/ios/.xcode.env.local
+apps/mobile/ios/Podfile.lock
+**/*.xcworkspace/xcuserdata/
+**/*.xcodeproj/xcuserdata/
+**/*.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+*.xcuserstate
+# Adresse du Mac, écrite à la compilation pour qu'un iPhone physique joigne
+# Metro. Propre à chaque machine.
+apps/mobile/ios/**/ip.txt
+
+# ─── Android ─────────────────────────────────────────────────────────────────
+# Même remarque : `apps/mobile/android/` est du source.
+apps/mobile/android/.gradle/
+apps/mobile/android/build/
+apps/mobile/android/app/build/
+apps/mobile/android/local.properties
+apps/mobile/android/.cxx/
+.gradle/
+
+# Clés de publication. Les perdre interdit définitivement de mettre à jour
+# l'application sur Google Play — à conserver hors du dépôt, et sauvegardées.
+*.keystore
+*.jks
+!apps/mobile/android/app/debug.keystore
+
+# ─── React Native ────────────────────────────────────────────────────────────
+.metro-health-check*
+apps/mobile/.bundle/
+*.hprof
+
+# ─── Docker ──────────────────────────────────────────────────────────────────
+.docker-data/
+
+# ─── Sauvegardes de la base ──────────────────────────────────────────────────
+backups/
+*.sql.gz
+
+# ─── Système et éditeurs ─────────────────────────────────────────────────────
+.DS_Store
+*.log
+.idea/
+.vscode/*
+!.vscode/settings.json
+*.swp

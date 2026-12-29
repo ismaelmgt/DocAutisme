@@ -1,0 +1,34 @@
+{
+  "artboards": [
+    { "file": "Navigation.dc.html", "x": 0, "y": 0, "w": 1180, "h": 820 },
+    { "file": "Main.dc.html", "x": 0, "y": 960, "w": 390, "h": 844 },
+    { "file": "Inscription.dc.html", "x": 490, "y": 960, "w": 390, "h": 844 },
+    { "file": "DemandeRDV.dc.html", "x": 980, "y": 960, "w": 390, "h": 844 },
+    { "file": "Discussion.dc.html", "x": 1470, "y": 960, "w": 390, "h": 844 },
+    { "file": "EspacePro.dc.html", "x": 1960, "y": 960, "w": 390, "h": 844 }
+  ],
+  "annotations": [
+    {
+      "id": "note-parcours",
+      "x": 0,
+      "y": 880,
+      "w": 470,
+      "text": "Parcours parent — les quatre écrans à valider.\nInscription et profil enfant débloquent tout le reste : aujourd'hui seuls les comptes de démonstration peuvent se connecter."
+    },
+    {
+      "id": "note-enfant",
+      "x": 1470,
+      "y": 880,
+      "w": 420,
+      "text": "Le profil enfant n'est pas un formulaire de plus : il alimente la demande de rendez-vous, ce qui évite au parent de raconter la même chose à chaque praticien."
+    },
+    {
+      "id": "note-pro",
+      "x": 1960,
+      "y": 880,
+      "w": 390,
+      "text": "Côté praticien — la contrepartie. Il ouvre l'app sur ses demandes, pas sur l'annuaire."
+    }
+  ],
+  "launch": { "view": "canvas" }
+}

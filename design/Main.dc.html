@@ -1,0 +1,111 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif; }
+    a { color: #0f766e; } a:hover { color: #0d9488; }
+    .lbl { font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #94a3b8; }
+    .fld { display: block; width: 100%; box-sizing: border-box; background: #f1f5f9; border: 1px solid #e2e8f0;
+           border-radius: 14px; padding: 13px 14px; font-size: 14px; font-weight: 500; color: #0f172a;
+           font-family: inherit; min-height: 46px; }
+    .chip { border: 1px solid #e2e8f0; background: #f1f5f9; color: #64748b; border-radius: 999px;
+            padding: 8px 13px; font-size: 12px; font-weight: 600; }
+    .chip.on { background: #0d9488; border-color: #0d9488; color: #fff; font-weight: 700; }
+  </style>
+</helmet>
+
+<div style="width: 390px; height: 844px; background: #f8fafc; display: flex; flex-direction: column; overflow: hidden">
+
+  <!-- l'espace du haut reste libre : la vraie barre d'état s'y dessine -->
+  <div style="height: 56px; flex-shrink: 0"></div>
+
+  <div style="flex: 1; overflow: hidden; padding: 0 20px; display: flex; flex-direction: column; gap: 18px">
+
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <div style="display: flex; align-items: center; gap: 8px">
+        <div style="height: 4px; width: 46px; background: #0d9488; border-radius: 999px"></div>
+        <div style="height: 4px; width: 46px; background: #0d9488; border-radius: 999px"></div>
+        <div style="height: 4px; width: 46px; background: #e2e8f0; border-radius: 999px"></div>
+        <span style="font-size: 11px; font-weight: 600; color: #94a3b8; margin-left: 4px">Étape 2 sur 3</span>
+      </div>
+      <h1 style="font-family: Outfit, sans-serif; font-size: 25px; font-weight: 800; color: #0f172a; margin: 8px 0 0; line-height: 1.15">Parlez-nous de votre enfant</h1>
+      <p style="font-size: 13px; color: #64748b; line-height: 1.5; margin: 0">Ces informations restent privées. Elles servent à trier l'annuaire et à donner du contexte quand vous écrivez à un praticien.</p>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; overflow: hidden">
+
+      <div style="display: flex; gap: 10px">
+        <div style="flex: 1.4; display: flex; flex-direction: column; gap: 6px">
+          <span class="lbl">Prénom</span>
+          <input class="fld" type="text" value="Lucas">
+        </div>
+        <div style="flex: 1; display: flex; flex-direction: column; gap: 6px">
+          <span class="lbl">Âge</span>
+          <input class="fld" type="text" value="4 ans">
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">Où en êtes-vous ?</span>
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; align-items: center; gap: 11px; background: #ccfbf1; border: 1.5px solid #0d9488; border-radius: 14px; padding: 13px 14px">
+            <div style="width: 18px; height: 18px; border-radius: 999px; border: 5px solid #0d9488; background: #fff; flex-shrink: 0"></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #0f172a">Diagnostic posé</div>
+              <div style="font-size: 11px; color: #0f766e">TSA confirmé par un professionnel</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 14px">
+            <div style="width: 18px; height: 18px; border-radius: 999px; border: 1.5px solid #cbd5e1; flex-shrink: 0"></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #0f172a">Bilan en cours</div>
+              <div style="font-size: 11px; color: #64748b">Évaluation démarrée, pas encore de conclusion</div>
+            </div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 13px 14px">
+            <div style="width: 18px; height: 18px; border-radius: 999px; border: 1.5px solid #cbd5e1; flex-shrink: 0"></div>
+            <div>
+              <div style="font-size: 13px; font-weight: 700; color: #0f172a">Premiers doutes</div>
+              <div style="font-size: 11px; color: #64748b">Je cherche vers qui me tourner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <span class="lbl">Besoins prioritaires</span>
+        <div style="display: flex; flex-wrap: wrap; gap: 7px">
+          <span class="chip on">Communication et langage</span>
+          <span class="chip on">Régulation sensorielle</span>
+          <span class="chip">Motricité</span>
+          <span class="chip">Autonomie quotidienne</span>
+          <span class="chip">Habiletés sociales</span>
+          <span class="chip">Scolarité (AVS/AESH)</span>
+        </div>
+      </div>
+
+      <div style="display: flex; align-items: flex-start; gap: 9px; background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 14px; padding: 12px 13px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"></path></svg>
+        <p style="margin: 0; font-size: 11.5px; color: #065f46; line-height: 1.45">Données de santé au sens du RGPD. Elles ne sont jamais partagées avec les praticiens sans votre action, et vous pouvez les exporter ou les supprimer à tout moment.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 14px 20px 30px; background: #f8fafc; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #0d9488; border-radius: 14px; min-height: 48px">
+      <span style="font-size: 14px; font-weight: 700; color: #fff">Continuer</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg>
+    </div>
+    <span style="text-align: center; font-size: 12px; font-weight: 600; color: #64748b">Passer pour l'instant</span>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

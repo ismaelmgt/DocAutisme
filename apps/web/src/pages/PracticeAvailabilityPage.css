@@ -1,0 +1,64 @@
+/*
+ * Les plages s'affichent en cartes dans une grille qui se recompose seule :
+ * `auto-fill` avec une largeur minimale donne une colonne sur téléphone, deux
+ * sur tablette, trois ou quatre sur grand écran — sans point de rupture à
+ * maintenir, et sans laisser un ruban étroit au milieu d'un écran large.
+ */
+.dispo__grille {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; gap: 12px;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+}
+.dispo__carte {
+  display: flex; flex-direction: column; gap: 6px; align-items: flex-start;
+  padding: 15px 17px; background: var(--card-bg);
+  border: 1px solid var(--border-light); border-left: 3px solid var(--primary-light);
+  border-radius: var(--radius-md);
+}
+.dispo__carte-tete {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 12px; width: 100%;
+}
+.dispo__jour {
+  font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-dark);
+}
+.dispo__plage { font-size: 18px; font-weight: 700; color: var(--primary-hover); }
+.dispo__mode {
+  padding: 3px 10px; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 800;
+  background: var(--primary-light); color: var(--primary-hover);
+}
+.dispo__mode--ferme { background: var(--danger-light, #fff1f2); color: var(--danger); }
+.dispo__detail { font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+.dispo__retirer {
+  border: none; background: none; padding: 0;
+  color: var(--danger); font: inherit; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; text-decoration: underline; white-space: nowrap;
+}
+
+.dispo__form {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 18px 20px; margin-top: 6px; max-width: 780px;
+  background: var(--surface-muted); border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+}
+.dispo__form-titre {
+  margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.6px;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.dispo__champs { display: flex; gap: 12px 14px; flex-wrap: wrap; align-items: flex-end; }
+/* `flex: 0 1 <base>` : le champ garde sa taille utile et passe à la ligne
+   plutôt que de s'étirer. */
+.dispo__champ { display: flex; flex-direction: column; gap: 5px; flex: 0 1 170px; }
+.dispo__champ--court { flex: 0 1 120px; }
+.dispo__champ--large { flex: 1 1 260px; }
+.dispo__actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+
+@media (max-width: 640px) {
+  .dispo__ligne { align-items: flex-start; }
+  .dispo__champ { min-width: 100%; }
+}
+
+.dispo__formes { display: flex; gap: 8px; flex-wrap: wrap; }
+.dispo__jours { display: flex; flex-direction: column; gap: 7px; }
+.dispo__jours-choix { display: flex; gap: 7px; flex-wrap: wrap; }

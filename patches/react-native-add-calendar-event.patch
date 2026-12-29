@@ -1,0 +1,13 @@
+diff --git a/android/build.gradle b/android/build.gradle
+index 22eb1f4aa3eb484c526269701da35062f46c9a1f..e87d1b2965c0e56a98e82ca242653003951a2eaf 100644
+--- a/android/build.gradle
++++ b/android/build.gradle
+@@ -5,7 +5,7 @@ def safeExtGet(prop, fallback) {
+ buildscript {
+     repositories {
+         google()
+-        jcenter()
++        mavenCentral()
+     }
+ 
+     dependencies {

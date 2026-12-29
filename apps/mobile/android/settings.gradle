@@ -1,0 +1,14 @@
+// Monorepo : les dépendances sont hoistées à la racine du workspace
+// (paps/node_modules) et non dans apps/mobile/node_modules. Le chemin par
+// défaut du gabarit React Native (« ../node_modules ») pointe donc dans le
+// vide — c'est l'erreur « Included build does not exist » au premier build.
+// Depuis android/ :  ../../..  =  paps/
+//
+// Gradle exige que pluginManagement soit la toute première instruction :
+// pas de variable avant, le chemin est écrit en toutes lettres.
+pluginManagement { includeBuild("../../../node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension) { ex -> ex.autolinkLibrariesFromCommand() }
+rootProject.name = 'PapsMobile'
+include ':app'
+includeBuild("../../../node_modules/@react-native/gradle-plugin")

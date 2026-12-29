@@ -1,0 +1,21 @@
+**/node_modules
+**/dist
+**/build
+**/.turbo
+**/*.tsbuildinfo
+
+.git
+.gitignore
+
+# Jamais de secrets dans une image
+.env
+.env.*
+!.env.example
+
+# Mobile : rien à faire dans l'image serveur
+apps/mobile
+
+**/.DS_Store
+**/*.log
+.vscode
+.idea

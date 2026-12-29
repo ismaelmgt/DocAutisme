@@ -1,0 +1,39 @@
+/* Documents contractuels : une colonne de lecture, pas toute la largeur. Un
+   texte juridique se lit en entier ou pas du tout ; des lignes de 1 400 pixels
+   garantissent le « pas du tout ». */
+.legal {
+  width: 100%; max-width: 720px; margin: 0 auto;
+  display: flex; flex-direction: column; gap: 26px; min-width: 0;
+}
+.legal__tete { display: flex; flex-direction: column; gap: 4px; }
+.legal__titre { margin: 0; font-size: 28px; }
+.legal__version { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+
+.legal__bloc { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.legal__bloc h2 {
+  margin: 0; font-family: var(--font-heading);
+  font-size: 18px; font-weight: 700; color: var(--text-dark);
+  padding-bottom: 8px; border-bottom: 1px solid var(--border-light);
+}
+.legal__bloc h3 {
+  margin: 8px 0 0; font-size: 14px; font-weight: 700; color: var(--text-dark);
+}
+.legal__bloc p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--text-dark); }
+.legal__bloc ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.legal__bloc li { font-size: 14px; line-height: 1.65; color: var(--text-dark); }
+.legal__bloc code {
+  padding: 1px 5px; border-radius: 4px;
+  background: var(--surface-muted); font-size: 13px;
+}
+.legal__bloc a { color: var(--primary); }
+
+/* La base légale se distingue du corps : c'est ce qu'un lecteur averti cherche
+   en premier, et ce qu'un contrôle vérifie. */
+.legal__base {
+  padding: 8px 12px; border-left: 3px solid var(--primary);
+  background: var(--surface-muted);
+  font-size: 13px !important; color: var(--text-muted) !important;
+}
+
+.shell__foot .legal__liens { display: flex; gap: 14px; flex-wrap: wrap; justify-content: center; }
+.shell__foot .legal__liens a { color: var(--text-muted); text-decoration: underline; }

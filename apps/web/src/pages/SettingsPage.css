@@ -1,0 +1,193 @@
+/* Une seule grammaire : titre de page, groupes annoncés, sections identiques.
+   Trois tailles de titre et pas une de plus — c'est ce qui manquait le plus. */
+/* Une colonne de lecture, pas toute la largeur de l'écran : sur un grand
+   moniteur, une carte pleine largeur pour trois valeurs met le libellé et sa
+   valeur à trente centimètres l'un de l'autre. */
+.set {
+  display: flex; flex-direction: column; gap: 26px;
+  width: 100%; max-width: 780px; margin: 0 auto; min-width: 0;
+}
+
+.set__tete { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.set__title { margin: 0; font-size: 28px; }
+.set__role {
+  padding: 3px 10px; border-radius: 999px;
+  background: var(--surface-muted); color: var(--text-muted);
+  font-size: 12px; font-weight: 650;
+}
+
+.set__groupe { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.set__groupeTitre {
+  margin: 0 0 4px; padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+  font-family: var(--font-heading);
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.set__block { padding: 18px 20px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.set__h2 {
+  margin: 0; font-family: var(--font-heading);
+  font-size: 16px; font-weight: 700; color: var(--text-dark);
+}
+.set__entete .set__muted { margin: 0; }
+.set__aide { margin: -4px 0 0; font-size: 12px; line-height: 1.45; color: var(--text-muted); }
+
+.set__row {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.set__strong { font-size: 15px; color: var(--text-dark); }
+.set__muted { margin: 3px 0 0; font-size: 13px; color: var(--text-muted); }
+
+/* Une remarque qui conditionne un geste : elle doit se lire avant qu'on essaie. */
+.set__note {
+  margin: 0; padding: 11px 14px; font-size: 13px; line-height: 1.5;
+  color: var(--premium-dark); background: var(--premium-tint);
+  border-radius: var(--radius-md);
+}
+.set__warn { font-size: 12.5px; line-height: 1.45; color: var(--danger); flex-basis: 100%; }
+.set__ok { font-size: 13px; font-weight: 600; color: var(--success); }
+.set__err { margin: 0; font-size: 13px; font-weight: 600; color: var(--danger); }
+
+.set__form { display: flex; flex-direction: column; gap: 11px; }
+.set__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.set__link {
+  border: none; background: none; padding: 0;
+  color: var(--primary); font: inherit; font-size: 13px; font-weight: 700;
+  cursor: pointer; text-decoration: underline; white-space: nowrap;
+}
+
+.set__check, .set__switch {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13.5px; font-weight: 600; color: var(--text-dark); cursor: pointer;
+}
+.set__switch input, .set__check input { width: 17px; height: 17px; accent-color: var(--primary); }
+
+.btn--danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn--danger:hover { filter: brightness(0.94); }
+
+/* ── Enfants et partages ─────────────────────────────────────────────────── */
+
+/* Listes de fiches : des lignes séparées par un filet, jamais des cartes dans
+   une carte — l'emboîtement fait perdre le niveau de lecture. */
+.set__liste, .set__children { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.set__liste > * + *, .set__children > * + * { border-top: 1px solid var(--border-light); }
+.set__liste > .btn, .set__children > .btn { align-self: flex-start; margin-top: 16px; border-top: none; }
+
+.child, .ligne { padding: 16px 0; display: flex; flex-direction: column; gap: 11px; min-width: 0; }
+.set__liste > :first-child, .set__children > :first-child { padding-top: 0; }
+
+.share__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 9px; }
+.share {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; flex-wrap: wrap;
+  padding: 11px 13px; border-radius: var(--radius-md);
+  background: var(--surface-muted);
+}
+.share__end { display: flex; align-items: center; gap: 12px; }
+.share__tag {
+  padding: 4px 10px; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+  background: var(--card-bg); color: var(--text-muted);
+}
+.share__tag.is-on { background: var(--success-light); color: var(--success); }
+
+@media (max-width: 640px) {
+  .set__row, .share { flex-direction: column; align-items: stretch; }
+  .share__end { justify-content: space-between; }
+}
+
+/* `.field` habille la saisie ; l'enveloppe empile l'étiquette au-dessus. */
+.set__field { display: flex; flex-direction: column; gap: 5px; max-width: 420px; }
+
+/* Deux champs de front quand la place le permet. */
+.set__duo { display: flex; gap: 12px; flex-wrap: wrap; }
+.set__duo > .set__field { flex: 1 1 200px; }
+.set__field--large { max-width: 640px; }
+
+/* ── Blocs d'informations : lecture par défaut, modification à la demande ──── */
+/* Les valeurs restent lisibles sans être saisissables : on voit ce qui est
+   enregistré, et modifier devient un acte volontaire plutôt qu'un effet de bord
+   d'un curseur mal placé. */
+.set__entete {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; min-width: 0;
+}
+.set__entete__texte { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1 1 260px; }
+.set__entete__actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.set__entete .set__muted { margin: 0; }
+
+/* Libellé au-dessus, valeur en dessous, en colonnes qui se remplissent : une
+   ligne « libellé … valeur » creuse un vide sur une carte large. */
+.champs {
+  display: grid; gap: 14px 28px; min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+}
+.champ { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.champ__valeur {
+  font-size: 14px; line-height: 1.4; color: var(--text-dark);
+  min-width: 0; overflow-wrap: break-word;
+}
+.champ__vide { color: var(--text-faint); font-style: normal; font-size: 13px; }
+
+.bloc__confirme {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  font-size: 13px; color: var(--text-dark);
+}
+
+/* ── Suppression de compte ─────────────────────────────────────────────────── */
+.set__block--danger { border-color: rgba(225, 29, 72, 0.25); }
+.set__link--danger { color: var(--danger); }
+
+.suppr { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.suppr__titre { margin: 0; font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.suppr__section {
+  padding: 12px 14px; border-radius: var(--radius-md);
+  background: var(--surface-muted); min-width: 0;
+}
+/* Ce qui reste acquis est la seule bonne nouvelle du bloc : on la distingue du
+   reste, qui énumère des pertes. */
+.suppr__section--credit {
+  background: rgba(13, 148, 136, 0.07);
+  border: 1px solid rgba(13, 148, 136, 0.22);
+}
+.suppr__soustitre {
+  margin: 0 0 6px; font-size: 13px; font-weight: 650; color: var(--text-dark);
+}
+.suppr__texte { margin: 0; font-size: 13px; line-height: 1.55; color: var(--text-dark); }
+.suppr__note { margin: 8px 0 0; font-size: 11.5px; line-height: 1.5; color: var(--text-muted); }
+.suppr__liste {
+  margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px;
+  font-size: 13px; line-height: 1.5; color: var(--text-dark);
+}
+.suppr__nb { color: var(--text-muted); }
+.suppr__form { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+/* Le rôle du tiers, dit d'un mot à côté de son nom. */
+.share__role {
+  margin-left: 8px; padding: 2px 8px; border-radius: 999px;
+  background: var(--surface-muted); color: var(--text-muted);
+  font-size: 11px; font-weight: 650; vertical-align: middle;
+}
+
+/* Le bouton d'ajout suit les cartes sans en être une. */
+.set__ajout { align-self: flex-start; }
+
+/* Consentement séparé : il doit se lire, pas se cocher d'un réflexe. */
+.consent {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px; border-radius: var(--radius-md);
+  background: var(--surface-muted); border: 1px solid var(--border-light);
+  font-size: 12.5px; line-height: 1.55; color: var(--text-dark);
+}
+.consent input { margin-top: 2px; width: 16px; height: 16px; accent-color: var(--primary); flex: 0 0 auto; }
+.consent a { color: var(--primary); }
+
+/* Une valeur qui se modifie ailleurs : on dit où, plutôt que de la rendre
+   modifiable à deux endroits. */
+.champ__ailleurs {
+  display: block; margin-top: 2px;
+  font-size: 11.5px; font-style: italic; color: var(--text-muted);
+}

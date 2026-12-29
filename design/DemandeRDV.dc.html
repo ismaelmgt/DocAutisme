@@ -1,0 +1,104 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif; }
+    a { color: #0f766e; } a:hover { color: #0d9488; }
+    .lbl { font-size: 10px; font-weight: 700; letter-spacing: .8px; text-transform: uppercase; color: #94a3b8; }
+    .chip { border: 1px solid #e2e8f0; background: #f1f5f9; color: #64748b; border-radius: 999px;
+            padding: 9px 14px; font-size: 12.5px; font-weight: 600; }
+    .chip.on { background: #0d9488; border-color: #0d9488; color: #fff; font-weight: 700; }
+  </style>
+</helmet>
+
+<div style="width: 390px; height: 844px; background: #f8fafc; display: flex; flex-direction: column; overflow: hidden">
+  <div style="height: 56px; flex-shrink: 0"></div>
+
+  <div style="padding: 4px 20px 14px; display: flex; align-items: center; gap: 12px; flex-shrink: 0">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"></path></svg>
+    <span style="font-family: Outfit, sans-serif; font-size: 16px; font-weight: 700; color: #0f172a">Demander un rendez-vous</span>
+  </div>
+
+  <div style="flex: 1; padding: 0 20px; display: flex; flex-direction: column; gap: 16px; overflow: hidden">
+
+    <!-- Rappel du destinataire -->
+    <div style="display: flex; align-items: center; gap: 11px; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 12px 13px">
+      <div style="width: 40px; height: 40px; border-radius: 13px; background: #ccfbf1; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <span style="font-size: 13px; font-weight: 800; color: #0f766e">ÉM</span>
+      </div>
+      <div style="flex: 1">
+        <div style="font-size: 14px; font-weight: 700; color: #0f172a">Dr. Élodie Martin</div>
+        <div style="font-size: 11.5px; color: #64748b">Orthophoniste · 65 € l'heure · Paris 11e</div>
+      </div>
+    </div>
+
+    <!-- Le profil enfant est réutilisé : le parent ne resaisit rien -->
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">Pour quel enfant</span>
+      <div style="display: flex; align-items: center; gap: 11px; background: #ccfbf1; border: 1.5px solid #0d9488; border-radius: 14px; padding: 12px 13px">
+        <div style="width: 18px; height: 18px; border-radius: 999px; border: 5px solid #0d9488; background: #fff; flex-shrink: 0"></div>
+        <div style="flex: 1">
+          <div style="font-size: 13.5px; font-weight: 700; color: #0f172a">Lucas, 4 ans</div>
+          <div style="font-size: 11px; color: #0f766e">Diagnostic posé · communication et langage</div>
+        </div>
+        <span style="font-size: 11px; font-weight: 700; color: #0f766e">Modifier</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">Motif de la consultation</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 7px">
+        <span class="chip on">Premier bilan</span>
+        <span class="chip">Suivi régulier</span>
+        <span class="chip">Deuxième avis</span>
+        <span class="chip">Guidance parentale</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">Où</span>
+      <div style="display: flex; gap: 7px">
+        <span class="chip on">Au cabinet</span>
+        <span class="chip" style="opacity: .45">À domicile</span>
+        <span class="chip">Téléconsultation</span>
+      </div>
+      <span style="font-size: 11px; color: #94a3b8">Élodie Martin ne se déplace pas à domicile.</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">Vos disponibilités</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 7px">
+        <span class="chip on">Lundi matin</span>
+        <span class="chip on">Mardi matin</span>
+        <span class="chip on">Mercredi après-midi</span>
+        <span class="chip">Jeudi</span>
+        <span class="chip">Vendredi</span>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 8px">
+      <span class="lbl">Un mot pour le praticien</span>
+      <div style="background: #f1f5f9; border: 1px solid #e2e8f0; border-radius: 14px; padding: 12px 14px; min-height: 76px">
+        <p style="margin: 0; font-size: 13px; color: #0f172a; line-height: 1.5">Lucas utilise quelques signes mais très peu de mots. Nous aimerions démarrer le PECS.</p>
+      </div>
+    </div>
+  </div>
+
+  <div style="padding: 14px 20px 30px; background: #fff; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 9px; flex-shrink: 0">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 8px; background: #0d9488; border-radius: 14px; min-height: 48px">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"></path><path d="M22 2 11 13"></path></svg>
+      <span style="font-size: 14px; font-weight: 700; color: #fff">Envoyer la demande</span>
+    </div>
+    <span style="text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.4">Élodie recevra ces informations et vos coordonnées. Vous restez libre de refuser le créneau proposé.</span>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

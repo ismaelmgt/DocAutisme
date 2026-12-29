@@ -1,0 +1,24 @@
+packages:
+  - "apps/*"
+  - "packages/*"
+
+# React Native (Metro, CocoaPods, Gradle) résout ses modules par chemin de
+# fichier et ne suit pas l'arborescence symbolique stricte de pnpm : Gradle
+# cherche @react-native/gradle-plugin dans node_modules et ne l'y trouve pas.
+# `hoisted` reproduit la disposition classique de npm et supprime cette classe
+# de problèmes. Depuis pnpm 10 ce réglage se déclare ICI : dans .npmrc il est
+# ignoré silencieusement.
+nodeLinker: hoisted
+
+# pnpm 11 exige d'autoriser explicitement les scripts d'installation.
+# Ceux-ci en ont réellement besoin : Prisma génère son client et télécharge ses
+# moteurs, esbuild installe son binaire natif.
+allowBuilds:
+  "@prisma/client": true
+  "@prisma/engines": true
+  esbuild: true
+  prisma: true
+
+patchedDependencies:
+  react-native-add-calendar-event: patches/react-native-add-calendar-event.patch
+  react-native@0.87.1: patches/react-native@0.87.1.patch

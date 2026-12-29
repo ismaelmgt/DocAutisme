@@ -1,0 +1,13 @@
+/* Pages relais : retour du consentement Google, invitation de partage. */
+
+.relay {
+  max-width: 520px; margin: 40px auto; padding: 28px 30px;
+  display: flex; flex-direction: column; gap: 14px; text-align: center;
+}
+.relay h1 { font-size: 22px; }
+.relay p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text-muted); }
+.relay__actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+
+/* Répété ici : les pages relais ne chargent pas la feuille des paramètres. */
+.relay .set__err { margin: 0; font-size: 13px; font-weight: 600; color: var(--danger); }

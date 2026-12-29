@@ -1,0 +1,39 @@
+.calendar { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+.calendar__head { display: flex; align-items: center; justify-content: space-between; }
+.calendar__month { font-family: var(--font-heading); font-size: 15px; text-transform: capitalize; }
+.calendar__nav {
+  width: 30px; height: 30px; border-radius: var(--radius-sm);
+  border: 1px solid var(--border-light); background: var(--card-bg);
+  font-size: 17px; line-height: 1; cursor: pointer; color: var(--text-dark);
+}
+.calendar__nav:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.calendar__weekdays, .calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); }
+.calendar__weekdays span { text-align: center; font-size: 11px; font-weight: 700; color: var(--text-faint); }
+
+.calendar__cell { min-height: 42px; border: none; background: none; padding: 0; }
+.calendar__day {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  padding: 4px 0; cursor: pointer; border-radius: var(--radius-sm);
+}
+.calendar__day:disabled { cursor: default; }
+.calendar__number {
+  display: grid; place-items: center;
+  width: 30px; height: 30px; border-radius: 50%;
+  font-size: 13px; font-weight: 600; color: var(--text-dark);
+}
+.calendar__day:disabled .calendar__number { color: var(--text-faint); }
+.calendar__day.is-on .calendar__number { background: var(--primary-hover); color: #fff; font-weight: 700; }
+.calendar__day.is-today .calendar__number { border: 1px solid var(--border-strong); }
+
+.calendar__dot { width: 5px; height: 5px; border-radius: 50%; background: transparent; }
+.calendar__dot.is-open { background: var(--primary-light); }
+.calendar__dot.is-full { background: var(--primary); }
+.calendar__day.is-on .calendar__dot { background: var(--primary-hover); }
+
+.calendar__legend {
+  display: flex; align-items: center; gap: 6px; margin: 0;
+  padding-top: 9px; border-top: 1px solid var(--border-light);
+  font-size: 11px; color: var(--text-faint);
+}
+.calendar__legend .calendar__dot:nth-of-type(2) { margin-left: 12px; }

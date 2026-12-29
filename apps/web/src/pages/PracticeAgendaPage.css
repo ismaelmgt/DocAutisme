@@ -1,0 +1,82 @@
+.pr { display: flex; flex-direction: column; gap: 20px; }
+.pr__tete {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+}
+.pr__titre { font-size: 28px; }
+.pr__bascule {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13.5px; font-weight: 600; color: var(--text-dark); cursor: pointer;
+}
+.pr__bascule input { width: 17px; height: 17px; accent-color: var(--primary); }
+
+.pr__bloc { display: flex; flex-direction: column; gap: 10px; }
+.pr__h2 {
+  margin: 0; display: flex; align-items: center; gap: 9px;
+  font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--text-dark);
+}
+.pr__compte {
+  padding: 2px 9px; border-radius: var(--radius-pill);
+  font-size: 12px; font-weight: 800;
+  background: var(--premium-tint); color: var(--premium-dark);
+}
+.pr__aide { margin: 0; max-width: 620px; font-size: 13px; line-height: 1.5; color: var(--text-muted); }
+.pr-err { margin: 0; font-size: 13px; font-weight: 600; color: var(--danger); }
+.pr-vide {
+  margin: 0; max-width: 780px;
+  padding: 16px 18px; font-size: 13.5px; line-height: 1.5;
+  color: var(--text-muted); background: var(--card-bg);
+  border: 1px dashed var(--border-strong); border-radius: var(--radius-md);
+}
+
+/* Une demande, avec les gestes qu'elle appelle. */
+.pr-rdv {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  padding: 16px 18px; background: var(--card-bg);
+  border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+}
+.pr-rdv__corps { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 3px; }
+.pr-rdv__quand { margin: 0; font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.pr-rdv__qui { margin: 0; font-size: 13.5px; font-weight: 600; color: var(--text-dark); }
+.pr-rdv__quoi { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+.pr-rdv__note { margin: 4px 0 0; font-size: 13px; font-style: italic; color: var(--text-muted); }
+.pr-rdv__gestes { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Une journée : lecture en balayage, sans action. */
+.pr-jour { display: flex; flex-direction: column; gap: 6px; }
+.pr-jour__titre {
+  margin: 8px 0 0; font-size: 12px; font-weight: 800; letter-spacing: 0.6px;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.pr-jour__liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pr-jour__ligne {
+  display: flex; align-items: center; gap: 14px;
+  padding: 11px 14px; border-radius: var(--radius-md); background: var(--card-bg);
+  border: 1px solid var(--border-light);
+}
+.pr-jour__heure { font-family: var(--font-heading); font-weight: 700; font-size: 14px; color: var(--primary-hover); }
+.pr-jour__qui { flex: 1; font-size: 13.5px; color: var(--text-dark); }
+.pr-jour__mode { font-size: 12px; color: var(--text-muted); white-space: nowrap; }
+
+@media (max-width: 640px) {
+  .pr-rdv { flex-direction: column; }
+  .pr-jour__ligne { flex-wrap: wrap; }
+}
+
+/* Une ligne de journée peut s'ouvrir sur une annulation. */
+.pr-jour__ligne { flex-direction: column; align-items: stretch; gap: 10px; }
+.pr-jour__haut { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pr-jour__annuler {
+  border: none; background: none; padding: 0;
+  color: var(--danger); font: inherit; font-size: 12.5px; font-weight: 700;
+  cursor: pointer; text-decoration: underline; white-space: nowrap;
+}
+.pr-annul {
+  display: flex; flex-direction: column; gap: 9px;
+  padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-muted);
+}
+.pr-annul__avis { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--text-muted); }
+.pr-annul__champ { display: flex; flex-direction: column; gap: 5px; max-width: 420px; }
+.btn--danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+.btn--danger:hover { filter: brightness(0.94); }

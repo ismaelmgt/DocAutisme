@@ -1,0 +1,84 @@
+.spec { display: flex; flex-direction: column; gap: 16px; }
+.spec__loading { padding: 40px; text-align: center; color: var(--text-muted); }
+
+.spec__back {
+  align-self: flex-start; border: none; background: none; padding: 0;
+  color: var(--text-muted); font-size: 13.5px; font-weight: 600; cursor: pointer;
+}
+.spec__back:hover { color: var(--primary); }
+
+.spec__hero {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+  color: #fff; border-radius: var(--radius-lg); padding: 28px 30px;
+  display: flex; flex-direction: column; gap: 7px;
+}
+.spec__heroTop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spec__name { font-size: 29px; font-weight: 800; }
+.spec__job { margin: 0; font-size: 14.5px; color: #cbeee8; }
+.spec__meta { margin: 6px 0 0; font-size: 13.5px; color: #d6f5f0; font-weight: 600; }
+.spec__verified {
+  align-self: flex-start; margin: 8px 0 0; padding: 5px 12px;
+  border-radius: var(--radius-pill); background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.24); font-size: 11.5px; font-weight: 700;
+}
+
+.spec__booked {
+  margin: 0; padding: 13px 16px; font-size: 13.5px; font-weight: 600;
+  color: var(--success); background: var(--success-light);
+  border: 1px solid #a7f3d0; border-radius: var(--radius-md);
+}
+
+.spec__cta {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; padding: 18px 20px; flex-wrap: wrap;
+}
+.spec__next { display: block; margin-top: 4px; font-family: var(--font-heading); font-size: 16px; }
+.spec__ctaButtons { display: flex; gap: 9px; flex-wrap: wrap; }
+.spec__ctaButtons .is-fav { color: var(--favorite); border-color: #fecdd3; }
+
+.spec__tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border-light); }
+.spec__tab {
+  border: none; background: none; padding: 11px 16px;
+  font-family: inherit; font-size: 14px; font-weight: 600;
+  color: var(--text-muted); cursor: pointer; border-bottom: 2px solid transparent;
+}
+.spec__tab.is-on { color: var(--primary-hover); border-bottom-color: var(--primary); }
+
+.spec__grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.spec__block { padding: 18px; display: flex; flex-direction: column; gap: 9px; }
+.spec__bio { margin: 0; font-size: 14px; line-height: 1.65; }
+.spec__years { margin: 0; font-size: 12.5px; color: var(--text-faint); }
+.spec__chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.spec__accepting { margin: 4px 0 0; font-size: 12.5px; font-weight: 700; color: var(--success); }
+.spec__contact { margin: 0; font-size: 14px; }
+.spec__contact a { color: var(--primary-hover); font-weight: 700; }
+
+/* Coordonnées fermées : le serveur ne les a pas envoyées, rien n'est masqué. */
+.spec__locked {
+  padding: 18px; display: flex; flex-direction: column; gap: 7px;
+  background: var(--primary-tint); border-color: var(--primary);
+}
+.spec__lockedTitle { font-family: var(--font-heading); font-size: 15px; }
+.spec__lockedBody { margin: 0; font-size: 12.5px; line-height: 1.6; color: var(--text-muted); }
+
+.spec__reviews { display: flex; flex-direction: column; gap: 12px; }
+.spec__review { padding: 16px 18px; display: flex; flex-direction: column; gap: 6px; }
+.spec__reviewHead { margin: 0; font-size: 13px; font-weight: 700; }
+.spec__reviewBody { margin: 0; font-size: 14px; line-height: 1.6; color: var(--text-muted); }
+
+@media (max-width: 620px) {
+  .spec__hero { padding: 22px 20px; }
+  .spec__name { font-size: 23px; }
+}
+
+/* Mode déclaré mais sans plage ouverte : visible, mais pas promis. */
+.chip--muted { opacity: 0.6; border-style: dashed; }
+.spec__noSlot { font-size: 11px; font-weight: 600; color: var(--text-faint); }
+
+/* Explication qui remplace le bouton quand le geste n'est pas pour ce rôle. */
+.detail__note {
+  margin: 0; padding: 11px 14px;
+  font-size: 13px; line-height: 1.45;
+  color: var(--text-muted); background: var(--surface-muted);
+  border-radius: var(--radius-md);
+}

@@ -1,0 +1,52 @@
+.pa-grille { display: flex; flex-direction: column; gap: 10px; }
+.pa-gris { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+.pa-carte {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap;
+  padding: 16px 18px; background: var(--card-bg);
+  border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+}
+.pa-carte__corps { flex: 1; min-width: 220px; display: flex; flex-direction: column; gap: 3px; }
+.pa-carte__nom { margin: 0; font-family: var(--font-heading); font-size: 15px; font-weight: 700; color: var(--text-dark); }
+.pa-prochain { margin: 4px 0 0; font-size: 13px; font-weight: 700; color: var(--primary-hover); }
+
+.pa-fiche {
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 20px 22px; background: var(--card-bg);
+  border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+}
+.pa-fiche__tete { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.pa-fiche__nom { margin: 0 0 3px; font-size: 20px; }
+.pa-fiche__contact { margin: 0; font-size: 13px; color: var(--text-muted); }
+
+.pa-bloc { display: flex; flex-direction: column; gap: 9px; }
+.pa-bloc__titre {
+  margin: 0; font-size: 12px; font-weight: 800; letter-spacing: 0.6px;
+  text-transform: uppercase; color: var(--text-faint);
+}
+
+.pa-enfants { display: flex; gap: 10px; flex-wrap: wrap; }
+.pa-enfant {
+  flex: 1; min-width: 180px;
+  padding: 12px 14px; border-radius: var(--radius-md); background: var(--surface-muted);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.pa-enfant__nom { margin: 0; font-size: 14px; font-weight: 700; color: var(--text-dark); }
+
+.pa-liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pa-ligne {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 10px 13px; border-radius: var(--radius-md); background: var(--surface-muted);
+  font-size: 13.5px; color: var(--text-dark);
+}
+.pa-ligne > :first-child { flex: 1; min-width: 160px; }
+.pa-etat {
+  padding: 3px 9px; border-radius: var(--radius-pill);
+  font-size: 11px; font-weight: 800; white-space: nowrap;
+  background: var(--card-bg); color: var(--text-muted);
+}
+
+@media (max-width: 640px) {
+  .pa-carte, .pa-fiche__tete { flex-direction: column; align-items: stretch; }
+}

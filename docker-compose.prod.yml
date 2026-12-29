@@ -1,0 +1,140 @@
+# Production PAP's — pile complète en une commande.
+#
+#   ./scripts/deploy.sh
+#
+# Différences volontaires avec le compose de développement :
+#   · Postgres, Redis et MinIO n'exposent AUCUN port sur l'hôte. Ils ne sont
+#     joignables que depuis le réseau interne : la base n'est pas sur Internet.
+#   · Caddy est le seul service exposé (80/443) et obtient son certificat TLS
+#     tout seul auprès de Let's Encrypt — pas de certbot à gérer.
+#   · Chaque service redémarre automatiquement et attend que ses dépendances
+#     soient réellement prêtes (healthcheck), pas seulement démarrées.
+
+name: paps-prod
+
+services:
+  caddy:
+    image: caddy:2-alpine
+    container_name: paps-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    environment:
+      DOMAIN: ${DOMAIN:?DOMAIN manquant (ex. api.paps.fr)}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [paps]
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    image: paps-api:${IMAGE_TAG:-latest}
+    container_name: paps-api
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB}?schema=public
+      REDIS_URL: redis://redis:6379
+      S3_ENDPOINT: http://minio:9000
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD}
+      S3_BUCKET: ${S3_BUCKET:-paps-media}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET manquant}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET manquant}
+      JWT_ACCESS_TTL: ${JWT_ACCESS_TTL:-15m}
+      JWT_REFRESH_TTL: ${JWT_REFRESH_TTL:-30d}
+      REVENUECAT_WEBHOOK_SECRET: ${REVENUECAT_WEBHOOK_SECRET:-}
+      REVENUECAT_API_KEY: ${REVENUECAT_API_KEY:-}
+      # Connexion et agenda Google. Facultatives : sans elles l'API démarre et
+      # les écrans masquent Google plutôt que d'offrir un bouton qui échouerait.
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-}
+      GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-}
+      GOOGLE_CLIENT_IDS: ${GOOGLE_CLIENT_IDS:-}
+      GOOGLE_CALENDAR_SCOPE: ${GOOGLE_CALENDAR_SCOPE:-}
+      # Courrier. Sans SMTP_HOST, rien ne part et aucune erreur ne le signale.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      MAIL_FROM: ${MAIL_FROM:-Doc Autiste <ne-pas-repondre@docautiste.fr>}
+      PUBLIC_APP_URL: ${PUBLIC_APP_URL:-https://docautiste.fr}
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:4000/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 40s
+    networks: [paps]
+
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: paps-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER manquant}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant}
+      POSTGRES_DB: ${POSTGRES_DB:-paps}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./backups:/backups
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks: [paps]
+
+  redis:
+    image: redis:7-alpine
+    container_name: paps-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 10
+    networks: [paps]
+
+  minio:
+    image: minio/minio:latest
+    container_name: paps-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:?MINIO_ROOT_USER manquant}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:?MINIO_ROOT_PASSWORD manquant}
+    volumes:
+      - miniodata:/data
+    networks: [paps]
+
+volumes:
+  pgdata:
+  redisdata:
+  miniodata:
+  caddy_data:
+  caddy_config:
+
+networks:
+  paps:
+    driver: bridge

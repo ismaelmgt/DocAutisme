@@ -1,0 +1,143 @@
+/* Briques partagées, tracées d'après le site en production. */
+
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Une fiche sponsorisée se distingue : le badge l'annonce, le halo l'appuie. */
+.card--premium {
+  border-color: #fcd34d;
+  box-shadow: var(--shadow-md);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-light);
+  background: var(--card-bg);
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.chip:hover { border-color: var(--border-strong); }
+.chip--on {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  color: var(--primary-hover);
+}
+.chip--premium.chip--on {
+  background: var(--premium-light);
+  border-color: var(--premium);
+  color: var(--premium-dark);
+}
+.chip--static { cursor: default; }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 20px;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--primary);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn:hover { background: var(--primary-hover); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn--ghost {
+  background: transparent;
+  color: var(--text-dark);
+  border: 1px solid var(--border-light);
+}
+.btn--ghost:hover { background: var(--surface-muted); }
+/* Action secondaire en tête de section : elle accompagne un titre, elle ne le
+   concurrence pas. */
+.btn--petit { padding: 7px 13px; font-size: 13px; }
+
+.btn--locked { background: var(--text-dark); }
+.btn--locked:hover { background: #1e293b; }
+
+.badge-premium {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  background: var(--premium);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.field {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  background: var(--card-bg);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+.field::placeholder { color: var(--text-faint); }
+.field:focus { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+.avatar {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--primary-light);
+  color: var(--primary-hover);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: 17px;
+}
+
+/*
+ * Sélecteurs.
+ *
+ * Un `<select>` nu affiche le chevron du système : gris, mal aligné, différent
+ * sur chaque plateforme. Le style vit ici et non dans une page, pour que tous
+ * les sélecteurs du site se ressemblent.
+ */
+select.field {
+  appearance: none;
+  padding-right: 36px;
+  font-weight: 600;
+  cursor: pointer;
+  background-image:
+    linear-gradient(45deg, transparent 50%, var(--text-muted) 50%),
+    linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 18px) calc(50% + 1px), calc(100% - 13px) calc(50% + 1px);
+  background-size: 5px 5px, 5px 5px;
+  background-repeat: no-repeat;
+}
+select.field:hover { border-color: var(--border-strong); }
+select.field:focus { outline: 2px solid var(--primary); outline-offset: 1px; }

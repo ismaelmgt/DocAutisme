@@ -1,0 +1,193 @@
+.directory { display: flex; flex-direction: column; gap: 18px; }
+
+/* ── Bandeau : dégradé vert, comme le site ─────────────────────────────────── */
+.hero {
+  background: linear-gradient(135deg, #0f766e 0%, #115e59 55%, #134e4a 100%);
+  color: #fff;
+  border-radius: var(--radius-lg);
+  padding: 34px 34px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  align-self: flex-start;
+  margin: 0;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.13);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.9px;
+  text-transform: uppercase;
+}
+.hero__title { font-size: 35px; font-weight: 800; max-width: 20ch; line-height: 1.16; }
+.hero__lead { margin: 0; max-width: 60ch; color: #cbeee8; font-size: 14.5px; line-height: 1.6; }
+
+.hero__features {
+  display: flex; flex-wrap: wrap; gap: 22px;
+  margin: 6px 0 0; padding: 0; list-style: none;
+}
+.hero__features li {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 600; color: #d6f5f0;
+}
+.hero__features span { color: var(--primary-light); }
+
+/* ── Carte de recherche ────────────────────────────────────────────────────── */
+.searchCard {
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.search {
+  display: grid; gap: 10px;
+  /* `minmax(0, …)` et non `2fr` : sans cela chaque champ impose sa largeur
+     minimale de contenu (~180 px) et la ligne déborde au lieu de se tasser. */
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1.5fr) minmax(0, 1.2fr) auto;
+}
+.search__filters { white-space: nowrap; }
+
+.quick { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+.quick__label {
+  font-size: 10.5px; font-weight: 800; letter-spacing: 0.8px;
+  text-transform: uppercase; color: var(--text-faint); margin-right: 4px;
+}
+.quick__premium { align-self: flex-start; background: var(--premium-tint); border-color: #fde68a; color: var(--premium-dark); }
+.quick__premium.chip--on { background: var(--premium-light); border-color: var(--premium); }
+
+/* ── Corps ─────────────────────────────────────────────────────────────────── */
+.directory__body { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
+.directory__body:has(.results:only-child) { grid-template-columns: 1fr; }
+
+.panel {
+  padding: 18px; display: flex; flex-direction: column; gap: 18px;
+  position: sticky; top: 18px;
+}
+.panel__head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.panel__title { font-size: 16px; max-width: 8ch; line-height: 1.2; }
+.panel__reset {
+  border: none; background: none; padding: 0;
+  color: var(--text-muted); font-size: 12.5px; font-weight: 600; cursor: pointer;
+}
+.panel__reset:hover { color: var(--primary); }
+.panel__group { border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.panel__radio { display: flex; align-items: center; gap: 9px; font-size: 13px; cursor: pointer; }
+.panel__radio input { accent-color: var(--primary); }
+
+/* Encart de classement : ambre, nommé, coché pour ne voir qu'eux. */
+.panel__premium {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px; cursor: pointer;
+  background: var(--premium-tint);
+  border: 1px solid #fde68a;
+  border-radius: var(--radius-md);
+}
+.panel__premiumIcon { color: var(--premium); font-size: 15px; }
+.panel__premiumText { flex: 1; display: flex; flex-direction: column; font-size: 11.5px; color: var(--premium-dark); }
+.panel__premiumText strong { font-size: 13px; color: var(--text-dark); margin-bottom: 2px; }
+.panel__premium input { accent-color: var(--premium); }
+
+.panel__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.panel__check { display: flex; align-items: center; gap: 9px; font-size: 13px; cursor: pointer; }
+.panel__check input { accent-color: var(--primary); }
+
+/* ── Résultats ─────────────────────────────────────────────────────────────── */
+.results { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.results__head { display: flex; align-items: baseline; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.results__count { font-size: 14.5px; text-transform: uppercase; letter-spacing: 0.4px; }
+.results__disclosure { margin: 0; font-size: 12.5px; color: var(--text-muted); }
+.results__disclosure strong { color: var(--premium); font-weight: 800; }
+.results__empty {
+  margin: 0; padding: 40px 20px; text-align: center;
+  color: var(--text-muted); background: var(--card-bg);
+  border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+}
+.results__grid {
+  display: grid; gap: 14px;
+  grid-template-columns: repeat(auto-fill, minmax(min(330px, 100%), 1fr));
+}
+
+@media (max-width: 1000px) {
+  .search { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .directory__body { grid-template-columns: 1fr; }
+  .panel { position: static; }
+  .panel__title { max-width: none; }
+}
+@media (max-width: 620px) {
+  .search { grid-template-columns: minmax(0, 1fr); }
+  .hero { padding: 24px 20px; }
+  .hero__title { font-size: 26px; }
+  .hero__features { gap: 10px; flex-direction: column; }
+  .results__grid { grid-template-columns: 1fr; }
+}
+
+/* ── Panneau : intitulés sobres et interrupteur maison ─────────────────────── */
+
+/*
+ * Les intitulés en capitales espacées criaient dans une colonne étroite.
+ * Une graisse et une couleur suffisent à les distinguer.
+ */
+.panel__legend {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-dark);
+  padding: 0;
+  margin-bottom: 2px;
+}
+
+/* Le sélecteur porte sa propre flèche : celle du système jurait. */
+
+/* Une case à cocher nue paraissait inachevée à côté de l'encart Premium. */
+.panel__toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  transition: border-color 0.15s;
+}
+.panel__toggle:hover { border-color: var(--border-strong); }
+.panel__toggle:has(.panel__switch:checked) {
+  border-color: var(--primary);
+  background: var(--primary-tint);
+}
+.panel__toggleText { flex: 1; display: flex; flex-direction: column; font-size: 11px; color: var(--text-muted); line-height: 1.4; }
+.panel__toggleText strong { font-size: 12.5px; color: var(--text-dark); margin-bottom: 3px; line-height: 1.3; }
+
+.panel__switch {
+  appearance: none;
+  flex: none;
+  width: 38px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+  background: var(--border-strong);
+  position: relative;
+  cursor: pointer;
+  transition: background 0.18s;
+}
+.panel__switch::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.18s;
+}
+.panel__switch:checked { background: var(--primary); }
+.panel__switch:checked::after { transform: translateX(16px); }

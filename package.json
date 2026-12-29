@@ -1,0 +1,26 @@
+{
+  "name": "paps",
+  "version": "0.1.0",
+  "private": true,
+  "description": "PAP's — Plateforme Autisme Enfant : monorepo mobile (Expo) + API (NestJS)",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev:infra": "docker compose up -d postgres redis minio",
+    "dev:infra:stop": "docker compose stop postgres redis minio",
+    "dev:api": "pnpm --filter @paps/api dev",
+    "dev:mobile": "pnpm --filter @paps/mobile start",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "db:migrate": "pnpm --filter @paps/api db:migrate",
+    "db:seed": "pnpm --filter @paps/api db:seed",
+    "db:studio": "pnpm --filter @paps/api db:studio",
+    "db:reset": "pnpm --filter @paps/api db:reset"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.3"
+  }
+}

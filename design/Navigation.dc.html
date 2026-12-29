@@ -1,0 +1,132 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <style>
+    body { margin: 0; font-family: "Plus Jakarta Sans", -apple-system, "Segoe UI", sans-serif; }
+    a { color: #0f766e; } a:hover { color: #0d9488; }
+    .lbl { font-size: 10px; font-weight: 700; letter-spacing: .9px; text-transform: uppercase; color: #94a3b8; }
+    .tab { display: flex; flex-direction: column; align-items: center; gap: 5px; flex: 1; }
+    .tabname { font-size: 11.5px; font-weight: 600; }
+    .node { background: #fff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 11px 13px;
+            display: flex; flex-direction: column; gap: 3px; min-width: 128px; }
+    .node .n { font-size: 12.5px; font-weight: 700; color: #0f172a; }
+    .node .s { font-size: 10.5px; color: #64748b; }
+    .node.new { border-color: #0d9488; border-style: dashed; background: #f0fdfa; }
+    .node.pay { border-color: #d97706; background: #fffbeb; }
+    .arrow { display: flex; align-items: center; color: #cbd5e1; flex-shrink: 0; }
+  </style>
+</helmet>
+
+<div style="width: 1180px; height: 820px; background: #f8fafc; padding: 34px 38px; box-sizing: border-box; display: flex; flex-direction: column; gap: 26px">
+
+  <div>
+    <div class="lbl" style="color: #0f766e">Navigation métier · PAP's</div>
+    <h1 style="font-family: Outfit, sans-serif; font-size: 27px; font-weight: 800; color: #0f172a; margin: 6px 0 4px">Deux applications dans une seule</h1>
+    <p style="margin: 0; font-size: 13.5px; color: #64748b; max-width: 74ch; line-height: 1.5">Le parent et le praticien n'ont ni les mêmes onglets, ni le même point d'entrée. La barre d'onglets bascule sur le rôle du compte connecté ; la modération reste hors de l'app mobile.</p>
+  </div>
+
+  <!-- Les deux barres d'onglets -->
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px">
+
+    <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden">
+      <div style="padding: 15px 18px 13px; border-bottom: 1px solid #e2e8f0">
+        <div style="display: flex; align-items: center; gap: 9px">
+          <span style="background: #ccfbf1; color: #0f766e; font-size: 10px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; padding: 3px 9px; border-radius: 4px">Parent</span>
+          <span style="font-size: 13px; font-weight: 700; color: #0f172a">4 onglets</span>
+        </div>
+        <p style="margin: 7px 0 0; font-size: 11.5px; color: #64748b; line-height: 1.45">« Échanges » est le nouvel onglet : sans lui le déblocage ne mène nulle part. Le profil de l'enfant vit dans Compte.</p>
+      </div>
+      <div style="display: flex; padding: 15px 10px 17px; background: #fff">
+        <div class="tab">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#0d9488" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><path d="m21 21-4.3-4.3"></path></svg>
+          <span class="tabname" style="color: #0d9488; font-weight: 700">Annuaire</span>
+        </div>
+        <div class="tab">
+          <div style="position: relative">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+            <div style="position: absolute; top: -3px; right: -5px; background: #0d9488; border-radius: 999px; min-width: 15px; height: 15px; display: flex; align-items: center; justify-content: center"><span style="font-size: 9px; font-weight: 800; color: #fff">2</span></div>
+          </div>
+          <span class="tabname" style="color: #94a3b8">Échanges</span>
+        </div>
+        <div class="tab">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"></path></svg>
+          <span class="tabname" style="color: #94a3b8">Favoris</span>
+        </div>
+        <div class="tab">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="tabname" style="color: #94a3b8">Compte</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; overflow: hidden">
+      <div style="padding: 15px 18px 13px; border-bottom: 1px solid #e2e8f0">
+        <div style="display: flex; align-items: center; gap: 9px">
+          <span style="background: #ffedd5; color: #c2410c; font-size: 10px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; padding: 3px 9px; border-radius: 4px">Praticien</span>
+          <span style="font-size: 13px; font-weight: 700; color: #0f172a">4 onglets</span>
+        </div>
+        <p style="margin: 7px 0 0; font-size: 11.5px; color: #64748b; line-height: 1.45">Il ouvre l'app sur ses demandes, pas sur l'annuaire : il ne cherche personne, on le cherche.</p>
+      </div>
+      <div style="display: flex; padding: 15px 10px 17px; background: #fff">
+        <div class="tab">
+          <div style="position: relative">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22z"></path></svg>
+            <div style="position: absolute; top: -3px; right: -5px; background: #c2410c; border-radius: 999px; min-width: 15px; height: 15px; display: flex; align-items: center; justify-content: center"><span style="font-size: 9px; font-weight: 800; color: #fff">2</span></div>
+          </div>
+          <span class="tabname" style="color: #c2410c; font-weight: 700">Demandes</span>
+        </div>
+        <div class="tab">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"></rect><path d="M8 8h8M8 12h8M8 16h5"></path></svg>
+          <span class="tabname" style="color: #94a3b8">Ma fiche</span>
+        </div>
+        <div class="tab">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m7 14 4-4 4 4 5-5"></path></svg>
+          <span class="tabname" style="color: #94a3b8">Statistiques</span>
+        </div>
+        <div class="tab">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="#94a3b8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          <span class="tabname" style="color: #94a3b8">Compte</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Le parcours qui rapporte -->
+  <div style="background: #fff; border: 1px solid #e2e8f0; border-radius: 20px; padding: 20px 22px; display: flex; flex-direction: column; gap: 15px">
+    <div>
+      <div class="lbl">Le chemin qui monétise, du premier écran au rendez-vous</div>
+      <p style="margin: 6px 0 0; font-size: 12.5px; color: #64748b; line-height: 1.45">En trait plein, ce qui tourne aujourd'hui. En pointillé teal, les écrans à construire. En ambre, le seul point où de l'argent change de main.</p>
+    </div>
+
+    <div style="display: flex; align-items: center; gap: 9px; flex-wrap: wrap">
+      <div class="node new"><span class="n">Inscription</span><span class="s">+ profil enfant</span></div>
+      <div class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></div>
+      <div class="node"><span class="n">Annuaire</span><span class="s">recherche, filtres</span></div>
+      <div class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></div>
+      <div class="node"><span class="n">Fiche praticien</span><span class="s">coordonnées verrouillées</span></div>
+      <div class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></div>
+      <div class="node pay"><span class="n" style="color: #b45309">Déblocage</span><span class="s" style="color: #b45309">5 € ou abonnement</span></div>
+      <div class="arrow" style="color: #d97706"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></div>
+      <div class="node new"><span class="n">Demande de RDV</span><span class="s">motif, enfant, dispos</span></div>
+      <div class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></div>
+      <div class="node new"><span class="n">Discussion</span><span class="s">créneau proposé</span></div>
+      <div class="arrow"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"></path></svg></div>
+      <div class="node new"><span class="n">Avis</span><span class="s">parent vérifié</span></div>
+    </div>
+
+    <div style="display: flex; align-items: flex-start; gap: 10px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 12px 14px">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#b42318" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0; margin-top: 1px"><circle cx="12" cy="12" r="10"></circle><path d="M12 8v5M12 16h.01"></path></svg>
+      <p style="margin: 0; font-size: 12.5px; color: #7f1d1d; line-height: 1.5">Aujourd'hui la chaîne s'arrête au déblocage : le parent paie et reçoit un numéro de téléphone. Les trois maillons suivants sont ceux qui transforment un paiement en rendez-vous — et un rendez-vous en avis, donc en nouveaux parents.</p>
+    </div>
+  </div>
+</div>
+</x-dc>
+</body>
+</html>

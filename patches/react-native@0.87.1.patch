@@ -1,0 +1,15 @@
+diff --git a/package.json b/package.json
+index d2e544a3d9975834fd381b4d5ce4d8fc98889f16..520bcbcfc4f3817c19551485b5249febe8c27e51 100644
+--- a/package.json
++++ b/package.json
+@@ -53,6 +53,10 @@
+       "types": null,
+       "default": "./src/react-private-interface.js"
+     },
++    "./src/private/*": {
++      "types": null,
++      "default": "./src/private/*.js"
++    },
+     "./setup-env": "./src/setup-env.js",
+     "./unstable-internals-do-not-use": {
+       "react-native-unstable-internals": "./src/unstable-internals-do-not-use.d.ts",

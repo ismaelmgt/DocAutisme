@@ -1,0 +1,35 @@
+.fiche__bloc {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 16px 18px; background: var(--card-bg);
+  border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+}
+.fiche__bascule {
+  display: flex; align-items: center; gap: 9px;
+  font-size: 14px; font-weight: 700; color: var(--text-dark); cursor: pointer;
+}
+.fiche__bascule input { width: 18px; height: 18px; accent-color: var(--primary); }
+
+/* Une contradiction entre la fiche et les plages ouvertes. */
+.fiche__alerte {
+  margin: 0; padding: 12px 15px;
+  font-size: 13px; line-height: 1.5;
+  color: var(--premium-dark); background: var(--premium-tint);
+  border-radius: var(--radius-md);
+}
+
+.fiche__form {
+  display: flex; flex-direction: column; gap: 14px;
+  padding: 20px 22px; background: var(--card-bg);
+  border: 1px solid var(--border-light); border-radius: var(--radius-lg);
+}
+.fiche__bio { resize: vertical; min-height: 120px; line-height: 1.55; font-family: inherit; }
+.fiche__compteur { font-size: 11.5px; color: var(--text-faint); }
+.fiche__groupe { border: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.fiche__choix { display: flex; gap: 8px; flex-wrap: wrap; }
+.fiche__ok { font-size: 13px; font-weight: 600; color: var(--success); }
+
+/* Règle de saisie dite sous les champs, plutôt que découverte par un refus. */
+.dispo__aide {
+  grid-column: 1 / -1; margin: -2px 0 0;
+  font-size: 12px; line-height: 1.45; color: var(--text-muted);
+}

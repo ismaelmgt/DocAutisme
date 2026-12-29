@@ -1,0 +1,12 @@
+.signin { display: grid; place-items: center; padding: 40px 0; }
+.signin__card { width: min(420px, 100%); padding: 28px; display: flex; flex-direction: column; gap: 10px; }
+.signin__logo { width: 168px; align-self: center; margin-bottom: 4px; }
+.signin__title { font-size: 24px; }
+.signin__lead { margin: 0 0 8px; font-size: 13.5px; color: var(--text-muted); }
+.signin__label { font-size: 12px; font-weight: 700; color: var(--text-muted); margin-top: 6px; }
+.signin__error {
+  margin: 4px 0 0; padding: 10px 12px; font-size: 13px;
+  color: var(--danger); background: #fff1f2;
+  border: 1px solid #fecdd3; border-radius: var(--radius-sm);
+}
+.signin__submit { margin-top: 14px; }

@@ -1,0 +1,88 @@
+name: paps
+
+services:
+  postgres:
+    image: postgis/postgis:16-3.4
+    container_name: paps-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-paps}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-paps_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-paps}
+    ports:
+      # 5433 en local pour ne pas entrer en conflit avec un Postgres déjà installé
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - paps_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-paps} -d ${POSTGRES_DB:-paps}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: paps-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - paps_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: paps-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${MINIO_ROOT_USER:-paps}
+      MINIO_ROOT_PASSWORD: ${MINIO_ROOT_PASSWORD:-paps_dev_password}
+    ports:
+      - "${MINIO_PORT:-9000}:9000"
+      - "${MINIO_CONSOLE_PORT:-9001}:9001"
+    volumes:
+      - paps_miniodata:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # L'API tourne normalement en local (pnpm dev:api) pour le hot-reload.
+  # Ce service sert au test d'intégration et à la prod : docker compose up api
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+    container_name: paps-api
+    restart: unless-stopped
+    profiles: ["full"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER:-paps}:${POSTGRES_PASSWORD:-paps_dev_password}@postgres:5432/${POSTGRES_DB:-paps}?schema=public
+      REDIS_URL: redis://redis:6379
+      S3_ENDPOINT: http://minio:9000
+      S3_ACCESS_KEY: ${MINIO_ROOT_USER:-paps}
+      S3_SECRET_KEY: ${MINIO_ROOT_PASSWORD:-paps_dev_password}
+      S3_BUCKET: ${S3_BUCKET:-paps-media}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET manquant}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET manquant}
+    ports:
+      - "${API_PORT:-4000}:4000"
+
+volumes:
+  paps_pgdata:
+  paps_redisdata:
+  paps_miniodata:

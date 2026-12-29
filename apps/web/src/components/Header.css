@@ -1,0 +1,68 @@
+.topbar { position: relative; background: var(--card-bg); border-bottom: 1px solid var(--border-light); }
+.topbar__inner {
+  max-width: 1240px; margin: 0 auto; padding: 10px 20px;
+  display: flex; align-items: center; gap: 16px;
+}
+.topbar__brand { display: flex; align-items: center; flex: none; }
+.topbar__logo { height: 46px; width: auto; display: block; }
+.topbar__role { font-size: 10px; font-weight: 800; letter-spacing: 0.6px; color: var(--text-faint); }
+
+/* ── Bouton du menu ───────────────────────────────────────────────────────
+ * Visible à toute largeur : c'est le seul accès à la navigation. Sa cible fait
+ * 44 px de côté, le minimum confortable au doigt.
+ */
+.topbar__burger {
+  display: flex; flex: none;
+  width: 44px; height: 44px; margin-left: auto;
+  align-items: center; justify-content: center;
+  flex-direction: column; gap: 5px;
+  border: 1px solid var(--border-light); border-radius: var(--radius-md);
+  background: var(--card-bg); cursor: pointer;
+}
+.topbar__burger:hover { background: var(--surface-muted); }
+.topbar__trait {
+  display: block; width: 20px; height: 2px; border-radius: 2px;
+  background: var(--text-dark);
+  transition: transform 160ms ease, opacity 120ms ease;
+}
+/* Ouvert, les trois traits deviennent une croix. */
+.topbar__trait.is-on:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.topbar__trait.is-on:nth-child(2) { opacity: 0; }
+.topbar__trait.is-on:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ── Panneau déroulant ────────────────────────────────────────────────────
+ * Ancré à droite sous le bouton, et non étalé sur toute la largeur : sur un
+ * grand écran, une liste de sept entrées tirée sur 1 240 px serait illisible.
+ */
+.topbar__panneau {
+  position: absolute; top: calc(100% + 6px); right: 20px; z-index: 30;
+  width: min(320px, calc(100vw - 32px));
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 12px; border-radius: var(--radius-lg);
+  background: var(--card-bg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-lg);
+}
+.topbar__panneau-nav { display: flex; flex-direction: column; gap: 2px; }
+.topbar__panneau-lien {
+  padding: 11px 13px; border-radius: var(--radius-md);
+  font-size: 14.5px; font-weight: 600; color: var(--text-dark);
+}
+.topbar__panneau-lien:hover { background: var(--surface-muted); }
+.topbar__panneau-lien.active { background: var(--primary-light); color: var(--primary-hover); }
+.topbar__panneau-compte {
+  display: flex; flex-direction: column; align-items: stretch;
+  gap: 10px; padding-top: 12px; border-top: 1px solid var(--border-light);
+}
+.topbar__panneau-nom { display: flex; flex-direction: column; font-size: 14px; font-weight: 700; }
+.topbar__panneau-compte .btn { text-align: center; }
+
+/* Le retrait suit celui du contenu, pour que le logo s'aligne sur les cartes. */
+@media (max-width: 640px) {
+  .topbar__inner { padding: 8px 16px; }
+  .topbar__panneau { right: 16px; }
+  .topbar__logo { height: 38px; }
+}
+
+/* Visiteur : pas de menu, le bouton de connexion prend sa place. */
+.topbar__connexion { margin-left: auto; flex: none; white-space: nowrap; }
